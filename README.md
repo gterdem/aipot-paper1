@@ -3,7 +3,7 @@
 **An autonomous LLM penetration testing orchestrator, and a 400-run study of how consistently four models attack a multi-service honeypot.**
 
 [![arXiv](https://img.shields.io/badge/arXiv-2605.30096-b31b1b.svg)](https://arxiv.org/abs/2605.30096)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20421592.svg)](https://doi.org/10.5281/zenodo.20421592)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20421592-blue.svg)](https://doi.org/10.5281/zenodo.20421592)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE.md)
 
 ![Architecture](paper/figures/fig1_architecture.png)
