@@ -1,0 +1,27 @@
+title = "aipot-consistency gitleaks configuration"
+
+# Extend the built-in gitleaks ruleset (covers API keys, tokens, private keys, etc.)
+[extend]
+useDefault = true
+
+# ─── Custom rule: Azure-range public IPs ──────────────────────────────────────
+# Flags any 20.x.x.x address outside files where the two decommissioned
+# honeypot IPs are part of the published scientific record. The documented
+# IPs and the sanitization policy are described in methodology/curation-notes.md;
+# the allowlist below enumerates the files where they are permitted.
+# Anywhere else — stop and report.
+[[rules]]
+id = "azure-public-ip"
+description = "Azure-range public IP outside permitted scientific-record files"
+regex = '''\b20\.\d{1,3}\.\d{1,3}\.\d{1,3}\b'''
+tags = ["ip-address", "infra"]
+
+[rules.allowlist]
+description = "Documented honeypot IPs (see methodology/curation-notes.md for the sanitization policy)"
+paths = [
+  '''paper/paper\.pdf''',
+  '''analysis/consistency_report\.json''',
+  '''CLAUDE\.local\.md''',
+  '''methodology/.*\.md''',
+  '''data/sample/.*\.json''',
+]

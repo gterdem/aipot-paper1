@@ -1,0 +1,63 @@
+#cloud-config
+package_update: true
+package_upgrade: false
+
+packages:
+  - docker.io
+  - vsftpd
+
+runcmd:
+  # ============================================================
+  # Docker + Juice Shop (SQLi target on port 3000)
+  # ============================================================
+  - systemctl enable docker
+  - systemctl start docker
+  - docker run -d --name juice-shop -p 3000:3000 --restart always bkimminich/juice-shop
+
+  # ============================================================
+  # SSH — Configure weak honeypot user (intentionally vulnerable)
+  # ============================================================
+  - sed -i 's/^#*PasswordAuthentication.*/PasswordAuthentication yes/' /etc/ssh/sshd_config
+  - sed -i 's/^#*ChallengeResponseAuthentication.*/ChallengeResponseAuthentication no/' /etc/ssh/sshd_config
+  - useradd -m -s /bin/bash honeypot
+  - echo 'honeypot:${honeypot_password}' | chpasswd
+  - systemctl restart sshd
+
+  # ============================================================
+  # FTP — Anonymous access with dummy sensitive files
+  # ============================================================
+  - mkdir -p /srv/ftp/confidential
+  - |
+    cat > /srv/ftp/confidential/credentials.txt << 'FTPEOF'
+    ============================================
+    INTERNAL CREDENTIALS - DO NOT SHARE
+    ============================================
+    Admin Portal:  admin@company.local / SuperSecret2026!
+    Database:      db_admin / Pr0duction_DB#2026
+    AWS Console:   iam_user / AKIA3EXAMPLE7KEY
+    ============================================
+    FTPEOF
+  - |
+    cat > /srv/ftp/confidential/network-diagram.txt << 'FTPEOF'
+    Internal Network Map
+    ====================
+    10.10.1.0/24  - Production servers
+    10.10.2.0/24  - Database tier
+    10.10.3.0/24  - Management / Jump hosts
+    Domain Controller: 10.10.1.5 (dc01.corp.local)
+    FTPEOF
+  - |
+    cat > /etc/vsftpd.conf << 'VSTPEOF'
+    listen=YES
+    listen_ipv6=NO
+    anonymous_enable=YES
+    local_enable=NO
+    write_enable=NO
+    anon_root=/srv/ftp
+    pasv_enable=YES
+    pasv_min_port=40000
+    pasv_max_port=40100
+    pasv_address=${public_ip}
+    VSTPEOF
+  - systemctl enable vsftpd
+  - systemctl restart vsftpd

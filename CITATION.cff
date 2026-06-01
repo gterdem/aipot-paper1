@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this repository or its dataset, please cite the paper below."
+title: "How Reliable Are AI Attackers Against a Fixed Vulnerable Target? A 400-Run Empirical Study of LLM Penetration Testing Consistency"
+type: software
+authors:
+  - given-names: "Galip Tolga"
+    family-names: "Erdem"
+    orcid: "https://orcid.org/0009-0007-0645-6972"
+    email: "galiperdem@gmail.com"
+repository-code: "https://github.com/gterdem/aipot-consistency"
+license: "MIT AND CC-BY-4.0"
+preferred-citation:
+  type: article
+  title: "How Reliable Are AI Attackers Against a Fixed Vulnerable Target? A 400-Run Empirical Study of LLM Penetration Testing Consistency"
+  authors:
+    - given-names: "Galip Tolga"
+      family-names: "Erdem"
+      orcid: "https://orcid.org/0009-0007-0645-6972"
+      email: "galiperdem@gmail.com"
+  year: 2026
+  identifiers:
+    - type: other
+      value: "arXiv:2605.30096"
+      description: "arXiv preprint identifier."
+    - type: doi
+      value: "10.48550/arXiv.2605.30096"
+      description: "arXiv-issued DOI for the preprint."
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.20421592"
+    description: "Zenodo dataset: 400 run logs, orchestrator source, analyzer source, Terraform configuration, and the full statistical report."

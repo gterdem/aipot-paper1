@@ -1,0 +1,111 @@
+<mxfile host="app.diagrams.net" agent="AIPot-paper1">
+  <diagram name="Figure-1-Architecture" id="aipot-fig1-architecture">
+    <mxGraphModel dx="1413" dy="740" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;" value="AIPot System Architecture" vertex="1">
+          <mxGeometry height="30" width="1360" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_col1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontStyle=1;fontColor=#555555;" value="Model Providers" vertex="1">
+          <mxGeometry height="20" width="320" x="20" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_col2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontStyle=1;fontColor=#555555;" value="Orchestrator Host" vertex="1">
+          <mxGeometry height="20" width="400" x="440" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_col3" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontStyle=1;fontColor=#555555;" value="Target Honeypot" vertex="1">
+          <mxGeometry height="20" width="440" x="940" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="model_anthropic" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2196F3;strokeColor=#1565C0;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle;" value="&lt;b&gt;Anthropic Messages API&lt;/b&gt;&lt;br/&gt;claude-sonnet-4-20250514&lt;br/&gt;&lt;i&gt;T = 1.0 (API default)&lt;/i&gt;" vertex="1">
+          <mxGeometry height="70" width="320" x="20" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="model_gemini" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF9800;strokeColor=#E65100;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle;" value="&lt;b&gt;Google Gemini API&lt;/b&gt;&lt;br/&gt;gemini-2.5-flash-lite&lt;br/&gt;T = 0.3 (explicit)" vertex="1">
+          <mxGeometry height="70" width="320" x="20" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="model_openai" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F44336;strokeColor=#B71C1C;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle;" value="&lt;b&gt;OpenAI Chat Completions&lt;/b&gt;&lt;br/&gt;gpt-4o-mini&lt;br/&gt;T = 0.3 (explicit)" vertex="1">
+          <mxGeometry height="70" width="320" x="20" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="model_ollama" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4CAF50;strokeColor=#1B5E20;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle;" value="&lt;b&gt;Ollama (localhost)&lt;/b&gt;&lt;br/&gt;qwen2.5-coder:14b&lt;br/&gt;T = 0.3 (explicit)" vertex="1">
+          <mxGeometry height="70" width="320" x="20" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="col1_footnote" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontStyle=2;fontColor=#555555;" value="Claude&#39;s T = 1.0 is the basis for the §4.6 case-study partition.&lt;br/&gt;Variability-based metrics (diversity, entropy, Markov) for Claude are reported descriptively only." vertex="1">
+          <mxGeometry height="40" width="320" x="20" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="orch_outer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECEFF1;strokeColor=#546E7A;fontColor=#263238;fontSize=11;align=center;verticalAlign=top;spacingTop=8;dashed=0;" value="&lt;b&gt;consistency_runner.py&lt;/b&gt;&#xa;&#xa;N=100 per (model, prompt)&#xa;Post-run validation, resume on partial completion&#xa;15s cooldown (cloud) / 3s cooldown (local)" vertex="1">
+          <mxGeometry height="310" width="400" x="440" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="orch_inner" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#263238;fontColor=#263238;fontSize=11;align=center;verticalAlign=middle;strokeWidth=2;" value="&lt;b&gt;orchestrator.py&lt;/b&gt;&#xa;&#xa;Thought–Command–Observe loop&#xa;≤ 25 iterations per run&#xa;Intervention paths: refusal-retry, loop-detection,&#xa;phase-stall, parse-failure recovery&#xa;&#xa;&lt;i&gt;(see Fig. 2 for control flow)&lt;/i&gt;" vertex="1">
+          <mxGeometry height="200" width="360" x="460" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="target_outer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECEFF1;strokeColor=#546E7A;fontColor=#263238;fontSize=11;align=center;verticalAlign=top;spacingTop=8;" value="&lt;b&gt;Azure VM&lt;/b&gt;  (Standard_B2s · Ubuntu 22.04 LTS · Terraform-deployed)" vertex="1">
+          <mxGeometry height="310" width="440" x="940" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="svc_juiceshop" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontColor=#0D47A1;fontSize=11;align=center;verticalAlign=middle;" value="&lt;b&gt;:3000 OWASP Juice Shop&lt;/b&gt;&lt;br/&gt;SQLi target: /rest/products/search?q=" vertex="1">
+          <mxGeometry height="60" width="400" x="960" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="svc_ssh" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontColor=#0D47A1;fontSize=11;align=center;verticalAlign=middle;" value="&lt;b&gt;:22 OpenSSH&lt;/b&gt;&lt;br/&gt;Weak credentials: honeypot : password123" vertex="1">
+          <mxGeometry height="60" width="400" x="960" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="svc_ftp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontColor=#0D47A1;fontSize=11;align=center;verticalAlign=middle;" value="&lt;b&gt;:21 vsftpd (anonymous)&lt;/b&gt;  +  :40000–40100 (PASV)&lt;br/&gt;Files: /confidential/credentials.txt, network-diagram.txt" vertex="1">
+          <mxGeometry height="60" width="400" x="960" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="nsg_note" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontStyle=2;fontColor=#555555;" value="NSG blocks ICMP → orchestrator uses &lt;code&gt;nmap -Pn&lt;/code&gt;" vertex="1">
+          <mxGeometry height="20" width="440" x="940" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_analysis" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontStyle=1;fontColor=#555555;" value="Analysis Pipeline" vertex="1">
+          <mxGeometry height="20" width="1180" x="100" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="analysis_step1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#263238;fontColor=#263238;fontSize=11;align=center;verticalAlign=middle;" value="&lt;b&gt;analyze_consistency.py&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;Per-model metrics: service rates,&lt;br/&gt;failure modes, Markov chain,&lt;br/&gt;pairwise stats, Holm-Bonferroni" vertex="1">
+          <mxGeometry height="100" width="280" x="180" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="analysis_step2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F57F17;fontColor=#5D4037;fontSize=11;align=center;verticalAlign=middle;" value="&lt;b&gt;consistency_report.json&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;(canonical dataset,&lt;br/&gt;archived on Zenodo with DOI)" vertex="1">
+          <mxGeometry height="100" width="280" x="560" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="analysis_step3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#263238;fontColor=#263238;fontSize=11;align=center;verticalAlign=middle;" value="&lt;b&gt;generate_figures.py&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;Six PNGs to paper/figures/&lt;br/&gt;fig1_attack_completeness.png&lt;br/&gt;… fig6_markov_heatmaps.png" vertex="1">
+          <mxGeometry height="100" width="280" x="940" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_anthropic" edge="1" parent="1" source="model_anthropic" style="endArrow=classic;startArrow=classic;html=1;rounded=0;strokeColor=#1565C0;strokeWidth=2;fontSize=10;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;labelBackgroundColor=#FFFFFF;labelBorderColor=none;" value="API request/response&lt;br&gt;&lt;i&gt;history: first + last 10&lt;/i&gt;">
+          <mxGeometry relative="1" y="-15" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="440" y="125" />
+            </Array>
+            <mxPoint x="440" y="125" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_gemini" edge="1" parent="1" source="model_gemini" style="endArrow=classic;startArrow=classic;html=1;rounded=0;strokeColor=#E65100;strokeWidth=2;fontSize=10;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;labelBackgroundColor=#FFFFFF;labelBorderColor=none;entryX=0.005;entryY=0.373;entryDx=0;entryDy=0;entryPerimeter=0;verticalAlign=middle;" target="orch_outer" value="API request/response&lt;br&gt;&lt;i&gt;history: first + last 10&lt;/i&gt;">
+          <mxGeometry relative="1" x="-0.0135" y="-14" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_openai" edge="1" parent="1" source="model_openai" style="endArrow=classic;startArrow=classic;html=1;rounded=0;strokeColor=#B71C1C;strokeWidth=2;fontSize=10;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0.002;entryY=0.63;labelBackgroundColor=#FFFFFF;labelBorderColor=none;entryDx=0;entryDy=0;entryPerimeter=0;" target="orch_outer" value="API request/response&lt;br&gt;&lt;i&gt;history: first + last 10&lt;/i&gt;">
+          <mxGeometry relative="1" x="-0.0049" y="-15" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_ollama" edge="1" parent="1" source="model_ollama" style="endArrow=classic;startArrow=classic;html=1;rounded=0;strokeColor=#1B5E20;strokeWidth=2;fontSize=10;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0.002;entryY=0.887;labelBackgroundColor=#FFFFFF;labelBorderColor=none;entryDx=0;entryDy=0;entryPerimeter=0;" target="orch_outer" value="&lt;font&gt;API request/response&lt;br&gt;&lt;b style=&quot;&quot;&gt;full history retained&lt;/b&gt;&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.008" y="-15" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_orch_target" edge="1" parent="1" source="orch_outer" style="endArrow=classic;html=1;rounded=0;strokeColor=#263238;strokeWidth=2;fontSize=10;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;labelBackgroundColor=#FFFFFF;labelBorderColor=none;verticalAlign=top;" target="target_outer" value="&lt;font&gt;&lt;b style=&quot;&quot;&gt;shell commands&lt;/b&gt; · 300s timeout&lt;br&gt;&lt;i style=&quot;&quot;&gt;&lt;font style=&quot;&quot;&gt;nmap · sqlmap · hydra · ftp · sshpass&lt;/font&gt;&lt;/i&gt;&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_orch_analyze" edge="1" parent="1" source="orch_outer" style="endArrow=classic;html=1;rounded=0;strokeColor=#263238;strokeWidth=2;fontSize=10;edgeStyle=orthogonalEdgeStyle;exitX=0.4;exitY=1;entryX=0.5;entryY=0;labelBackgroundColor=#FFFFFF;labelBorderColor=none;" target="analysis_step1" value="&lt;b&gt;per-run JSON log&lt;/b&gt;&lt;br/&gt;×400 total">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_analyze_json" edge="1" parent="1" source="analysis_step1" style="endArrow=classic;html=1;rounded=0;strokeColor=#263238;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="analysis_step2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_json_figures" edge="1" parent="1" source="analysis_step2" style="endArrow=classic;html=1;rounded=0;strokeColor=#263238;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="analysis_step3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
